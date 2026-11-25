@@ -5,49 +5,87 @@ all:
   children:
 
     # Virtual machines using current Red Hat 10, Rocky 10 or equivalent
-    targets_rhel10:
+    targets_proxmox:
       hosts:
-        mockplex.maxlab: 
-          ansible_host: 192.168.56.107
-        mockpixie.maxlab: 
-          ansible_host: 192.168.56.108
-        mockmetrics.maxlab: 
-          ansible_host: 192.168.56.109
-        mockrepo.maxlab: 
-          ansible_host: 192.168.56.102
+        miniframe.maxlab:
+          ansilble_host: 192.168.9.244
+        toshiprox.maxlab:
+          ansilble_host: 192.168.9.95
+        muleprox.dmz:
+          ansilble_host: 192.168.10.40
+#        coalbox.maxlab:
+#          ansilble_host: 192.168.9.251
+
+    # Virtual machines using current Red Hat 10, Rocky 10 or equivalent
+    targets_redhat10:
+      hosts:
+        core.maxlab: 
+          ansible_host: 192.168.9.100
+        corelab.maxlab: 
+          ansible_host: 192.168.9.116
+        av.maxlab: 
+          ansible_host: 192.168.9.121
+        newpixie.maxlab: 
+          ansible_host: 192.168.9.108
+        newrepo.maxlab: 
+          ansible_host: 192.168.9.113
+        newbank.maxlab: 
+          ansible_host: 192.168.9.114
+        newmetrics.maxlab: 
+          ansible_host: 192.168.9.110
 
     # Virtual machines limited to RHEL8 due to host hardware limitations
-    targets_rhel8:
+    targets_redhat8:
       hosts:
-        mockcore.maxlab: 
-          ansible_host: 192.168.56.101
-        mockfiler.maxlab: 
-          ansible_host: 192.168.56.121
-        mockaux.maxlab: 
-          ansible_host: 192.168.56.122
-        mockdepot.maxlab: 
-          ansible_host: 192.168.56.123
+        filer.maxlab: 
+          ansible_host: 192.168.9.250
+        aux.maxlab: 
+          ansible_host: 192.168.9.252
+        depot.maxlab: 
+          ansible_host: 192.168.9.248
+#        oldcore.maxlab: 
+#          ansible_host: 192.168.9.109
+        pixie.maxlab: 
+          ansible_host: 192.168.9.106
+        metrics.maxlab: 
+          ansible_host: 192.168.9.107
+#        bank.maxlab: 
+#          ansible_host: 192.168.9.105
+        mule.dmz:
+          ansilble_host: 192.168.10.50
+
+    targets_fedora_server45:
+      hosts:
+        mule45.dmz:
+          ansilble_host: 192.168.10.60
 
     dns_servers:
       hosts:
-        mockcore.maxlab:
+        core.maxlab:
+        corelab.maxlab:
 
     dhcp_servers:
       hosts:
-        mockcore.maxlab:
+        core.maxlab:
+        corelab.maxlab:
 
     nfs_servers:
       hosts:
-        mockpixie.maxlab:
-        mockfiler.maxlab:
-        mockaux.maxlab:
-        mockdepot.maxlab:
+        filer.maxlab:
+        aux.maxlab:
+        depot.maxlab:
+        av.maxlab:
+        pixie.maxlab:
 
-    grafana_server:
+    grafana_servers:
       hosts:
-        mockmetrics.maxlab:
+#        metrics.maxlab:
+        newmetrics.maxlab:
 
-    mockplex_server:
+    plex_servers:
       hosts:
-        mockplex.maxlab:
+        av.maxlab:
 
+    download_servers:
+      hosts:
+        mule.dmz:
