@@ -59,6 +59,11 @@ all:
         mule45.dmz:
           ansilble_host: 192.168.10.60
 
+    all_linux:
+      children:
+        targets_redhat8:
+        targets_redhat10:
+
     dns_servers:
       hosts:
         core.maxlab:
