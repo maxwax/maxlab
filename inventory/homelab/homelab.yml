@@ -19,37 +19,37 @@ all:
     # Virtual machines using current Red Hat 10, Rocky 10 or equivalent
     targets_redhat10:
       hosts:
-        core.maxlab: 
+        core.maxlab:
           ansible_host: 192.168.9.100
-        corelab.maxlab: 
+        corelab.maxlab:
           ansible_host: 192.168.9.116
-        av.maxlab: 
+        av.maxlab:
           ansible_host: 192.168.9.121
-        newpixie.maxlab: 
+        newpixie.maxlab:
           ansible_host: 192.168.9.108
-        newrepo.maxlab: 
+        newrepo.maxlab:
           ansible_host: 192.168.9.113
-        newbank.maxlab: 
+        newbank.maxlab:
           ansible_host: 192.168.9.114
-        newmetrics.maxlab: 
+        newmetrics.maxlab:
           ansible_host: 192.168.9.110
 
     # Virtual machines limited to RHEL8 due to host hardware limitations
     targets_redhat8:
       hosts:
-        filer.maxlab: 
+        filer.maxlab:
           ansible_host: 192.168.9.250
-        aux.maxlab: 
+        aux.maxlab:
           ansible_host: 192.168.9.252
-        depot.maxlab: 
+        depot.maxlab:
           ansible_host: 192.168.9.248
-#        oldcore.maxlab: 
+#        oldcore.maxlab:
 #          ansible_host: 192.168.9.109
-        pixie.maxlab: 
+        pixie.maxlab:
           ansible_host: 192.168.9.106
-        metrics.maxlab: 
+        metrics.maxlab:
           ansible_host: 192.168.9.107
-#        bank.maxlab: 
+#        bank.maxlab:
 #          ansible_host: 192.168.9.105
         mule.dmz:
           ansilble_host: 192.168.10.50
