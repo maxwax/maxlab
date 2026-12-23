@@ -1,0 +1,14 @@
+---
+#
+# os_motd.yml
+#
+
+- name: Playbook to configure Linux OS Message of the day (MOTD)
+  gather_facts: True
+
+  hosts: "{{ molecule_hosts | default('no_default_targets') }}"
+
+  tasks:
+    - name: Configure Linux OS Message of the Day via role os_motd
+      ansible.builtin.include_role:
+        name: os_motd

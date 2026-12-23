@@ -1,0 +1,33 @@
+---
+# RHEL 8 Family OS packages
+
+# All hosts of this OS Distribution and version
+list_os_packages:
+  - atop
+  - bind-utils
+  - binutils
+  - bzip2
+  - htop
+  - iftop
+  - iotop
+  - iputils
+  - ncdu
+  - netcat
+  - nmon
+  - pv
+  - rsync
+  - tar
+  - tree
+  - vim-enhanced
+  - wget
+  - which
+  - yum-utils
+
+# Virtual Machine hosts only
+list_os_packages_vm:
+
+# Bare Metal hosts only
+list_os_packages_bare_metal:
+  - lm_sensors
+
+...

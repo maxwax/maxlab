@@ -1,0 +1,14 @@
+---
+#
+# os_users.yml
+#
+
+- name: Playbook to configure Linux OS Users
+  gather_facts: True
+
+  hosts: "{{ molecule_hosts | default('no_default_targets') }}"
+
+  tasks:
+    - name: Configure Linux OS Users via role os_users
+      ansible.builtin.include_role:
+        name: os_users

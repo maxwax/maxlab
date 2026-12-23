@@ -1,0 +1,14 @@
+---
+#
+# os_sudo.yml
+#
+
+- name: Playbook to configure Linux OS sudo rules
+  gather_facts: True
+
+  hosts: "{{ molecule_hosts | default('no_default_targets') }}"
+
+  tasks:
+    - name: Configure Linux OS sudo rules via role os_sudo
+      ansible.builtin.include_role:
+        name: os_sudo

@@ -1,0 +1,14 @@
+---
+#
+# service_nfs_server.yml
+#
+
+- name: Playbook to configure service NFS Server
+  gather_facts: True
+
+  hosts: "{{ molecule_hosts | default('no_default_targets') }}"
+
+  tasks:
+    - name: Configure NFS Server
+      ansible.builtin.include_role:
+        name: service_nfs_server

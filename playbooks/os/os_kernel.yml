@@ -1,0 +1,14 @@
+---
+#
+# os_kernel.yml
+#
+
+- name: Playbook to configure Linux OS kernel configuration
+  gather_facts: True
+
+  hosts: "{{ molecule_hosts | default('no_default_targets') }}"
+
+  tasks:
+    - name: Configure Linux OS kernel config via role os_kernel
+      ansible.builtin.include_role:
+        name: os_kernel

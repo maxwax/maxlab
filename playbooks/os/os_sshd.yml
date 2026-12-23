@@ -1,0 +1,14 @@
+---
+#
+# os_ssh.yml
+#
+
+- name: Playbook to configure Linux OS SSH service
+  gather_facts: True
+
+  hosts: "{{ molecule_hosts | default('no_default_targets') }}"
+
+  tasks:
+    - name: Configure Linux OS Secure Shell Server (sshd) via role os_sshd
+      ansible.builtin.include_role:
+        name: os_sshd
