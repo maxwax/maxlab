@@ -1,0 +1,14 @@
+---
+#
+# service_plex.yml
+#
+
+- name: Playbook to configure Plex Multimedia Server
+  gather_facts: True
+
+  hosts: "{{ molecule_hosts | default('no_default_targets') }}"
+
+  tasks:
+    - name: Configure Plex Multimedia Server via role service_plex
+      ansible.builtin.include_role:
+        name: service_plex

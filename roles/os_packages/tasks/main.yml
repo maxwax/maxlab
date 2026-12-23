@@ -1,0 +1,20 @@
+---
+- name: Construct OS package list with base list
+  ansible.builtin.set_fact:
+    os_packages_built_lists: "{{ list_os_packages_base }}"
+
+- name: Append VM packages (VMs only)
+  ansible.builtin.set_fact:
+    os_packages_built_lists: "{{ os_packages_built_lists }} + {{ list_os_packages_vm }}"
+  when: ansible_virtualization_guest == "guest"
+
+- name: Append bare metal packages (bare metal only)
+  ansible.builtin.set_fact:
+    os_packages_built_lists: "{{ os_packages_built_lists }} + {{ list_os_packages_bare_metal }}"
+  when: ansible_virtualization_guest == ""
+
+- name: Install OS packages
+  ansible.builtin.package:
+    name: "{{ os_packages_built_lists }}"
+    update_cache: true
+    state: present

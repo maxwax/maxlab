@@ -1,0 +1,24 @@
+---
+#
+# homelab.yml
+#
+
+- name: Root Play - Configure Linux OS base config
+  gather_facts: True
+
+  hosts: "{{ molecule_hosts | default('no_default_targets') }}"
+
+  tasks:
+    - name: Configure Linux OS base configuration
+      ansible.builtin.include_role:
+        name: os_base_config
+
+- name: Root Play - Configure NFS servers
+  gather_facts: True
+
+  hosts: "{{ molecule_hosts | default('nfs_servers') }}"
+
+  tasks:
+    - name: Configure Linux OS base configuration
+      ansible.builtin.include_role:
+        name: os_base_config

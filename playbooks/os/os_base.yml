@@ -1,0 +1,14 @@
+---
+#
+# os_base_config.yml
+#
+
+- name: Playbook to configure Linux OS base configuration
+  gather_facts: True
+
+  hosts: "{{ molecule_hosts | default('no_default_targets') }}"
+
+  tasks:
+    - name: Configure Linux OS via role os_base_config
+      ansible.builtin.include_role:
+        name: os_base_config

@@ -1,0 +1,14 @@
+---
+#
+# service_samba_server.yml
+#
+
+- name: Playbook to configure Samba server
+  gather_facts: True
+
+  hosts: "{{ molecule_hosts | default('no_default_targets') }}"
+
+  tasks:
+    - name: Configure Samba Server via role service_samba_server
+      ansible.builtin.include_role:
+        name: service_samba_server

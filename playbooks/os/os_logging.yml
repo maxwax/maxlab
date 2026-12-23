@@ -1,0 +1,14 @@
+---
+#
+# os_logging.yml
+#
+
+- name: Playbook to configure Linux OS logging
+  gather_facts: True
+
+  hosts: "{{ molecule_hosts | default('no_default_targets') }}"
+
+  tasks:
+    - name: Configure Linux OS logging via role os_logging
+      ansible.builtin.include_role:
+        name: os_logging

@@ -1,0 +1,14 @@
+---
+#
+# os_time.yml
+#
+
+- name: Playbook to configure Linux OS Time Synchronization (ntp)
+  gather_facts: True
+
+  hosts: "{{ molecule_hosts | default('no_default_targets') }}"
+
+  tasks:
+    - name: Configure Linux OS Time Synchronization (NTP) via role os_time
+      ansible.builtin.include_role:
+        name: os_time
